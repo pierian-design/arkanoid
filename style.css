@@ -3,12 +3,13 @@
     -webkit-tap-highlight-color: transparent;
     touch-action: none;
 }
+.modal-window, .modal-btn, button { touch-action: auto; cursor: pointer; }
 body {
     background: radial-gradient(circle at 20% 30%, #1a1f2e, #0f111a);
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: flex-start;
     font-family: 'Segoe UI', 'Inter', system-ui, monospace;
     margin: 0;
     padding: 16px;
