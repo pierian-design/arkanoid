@@ -291,17 +291,22 @@
         }
 
         setupEventListeners() {
-            this.canvas.addEventListener('mousemove', e => this.handleMove(e.clientX));
-            this.canvas.addEventListener('touchmove', e => {
-                e.preventDefault();
+            document.addEventListener('mousemove', e => this.handleMove(e.clientX));
+            document.addEventListener('touchmove', e => {
                 if(e.touches[0]) this.handleMove(e.touches[0].clientX);
-            });
-            this.canvas.addEventListener('touchstart', e => {
-                e.preventDefault();
+                if (!e.target.closest('.modal-window') && !e.target.closest('button')) e.preventDefault();
+            }, { passive: false });
+            document.addEventListener('touchstart', e => {
                 if(e.touches[0]) this.handleMove(e.touches[0].clientX);
+                if (!e.target.closest('.modal-window') && !e.target.closest('button')) {
+                    this.launchAll();
+                    e.preventDefault();
+                }
+            }, { passive: false });
+            document.addEventListener('click', e => {
+                if (e.target.closest('.modal-window') || e.target.closest('button')) return;
                 this.launchAll();
             });
-            this.canvas.addEventListener('click', () => this.launchAll());
             window.addEventListener('keydown', e => {
                 if (e.key === 'ArrowLeft' || e.key === 'a') {
                     this.paddle.x = Math.max(0, this.paddle.x - 30);
